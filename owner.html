@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6e6e">
+<meta name="robots" content="noindex">
+<title>Outstanding payments – Owner view</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#16202a;--mute:#5d6b78;--line:#e1e6eb;--pri:#0f6e6e;--priTx:#fff;--red:#b42318;--redbg:#fee4e2;--amb:#9a5b00;--ambbg:#fef0c7;--grn:#067647;--grnbg:#dcfae6;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1418;--card:#182027;--ink:#e8edf1;--mute:#9aa8b4;--line:#2a343d;--pri:#2bb3b3;--priTx:#06201f;--red:#ff9b92;--redbg:#3b1f1f;--amb:#ffc069;--ambbg:#3a2e14;--grn:#6fdca7;--grnbg:#14301f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+header{position:sticky;top:0;z-index:5;background:var(--pri);color:var(--priTx);padding:calc(10px + env(safe-area-inset-top,0)) 14px 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:1.05rem;margin:0;flex:1;line-height:1.2}
+header .st{font-size:.78rem;opacity:.9;display:flex;align-items:center;gap:6px}
+header .dot{width:9px;height:9px;border-radius:50%;background:#7CFFB2}
+header.off .dot{background:#ffb4ab}
+header button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:6px 10px;font-size:.85rem;min-height:36px}
+main{max-width:720px;margin:0 auto;padding:12px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.big{padding:18px 16px}
+.big .l{color:var(--mute);font-size:.9rem}.big .v{font-size:2rem;font-weight:750;letter-spacing:-.5px;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.k .l{color:var(--mute);font-size:.82rem}.k .v{font-size:1.25rem;font-weight:700;margin-top:2px}.k .s{color:var(--mute);font-size:.8rem}
+.k.bad .v{color:var(--red)}.k.good .v{color:var(--grn)}
+h2{font-size:.95rem;margin:20px 2px 8px;color:var(--mute);font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:4px 0 12px}
+.bar i{display:block;height:100%}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk button{text-align:left;background:var(--bg);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:10px;min-height:64px;font:inherit}
+.bk button.on{border-color:var(--pri);background:var(--card)}
+.bk .t{font-size:.8rem;color:var(--mute);display:flex;align-items:center;gap:6px}.bk .t b{width:10px;height:10px;border-radius:50%;display:inline-block}
+.bk .a{font-weight:700;font-size:1.05rem}.bk .c{font-size:.78rem;color:var(--mute)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters input,.filters select,.filters button{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+.filters .full{grid-column:1/-1}
+.filters button{cursor:pointer}
+.sumline{display:flex;justify-content:space-between;gap:8px;margin:12px 2px 8px;color:var(--mute);font-size:.88rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;gap:10px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:1;min-width:0}
+summary .n b{display:block;overflow-wrap:anywhere}
+summary .n span{color:var(--mute);font-size:.82rem}
+summary .r{text-align:right;white-space:nowrap}
+summary .r b{display:block;font-size:1.05rem}
+summary::after{content:"›";color:var(--mute);font-size:1.4rem;transform:rotate(90deg);transition:transform .15s}
+details[open] summary::after{transform:rotate(-90deg)}
+.tag{display:inline-block;font-size:.72rem;padding:2px 7px;border-radius:999px;background:var(--redbg);color:var(--red);font-weight:650;margin-top:2px}
+.inv{display:flex;gap:10px;justify-content:space-between;padding:11px 14px;border-top:1px solid var(--line)}
+.inv .sub{color:var(--mute);font-size:.82rem}
+.inv .m{font-size:.82rem;margin-top:3px}
+.inv .r{text-align:right;white-space:nowrap}
+.inv .amt{font-weight:700}
+.age{display:inline-block;font-size:.74rem;padding:2px 8px;border-radius:999px;margin-top:3px;font-weight:650}
+.a0{background:var(--grnbg);color:var(--grn)}.a1{background:var(--ambbg);color:var(--amb)}.a2{background:var(--ambbg);color:var(--amb)}.a3{background:var(--redbg);color:var(--red)}
+.ok{color:var(--grn)}.warn{color:var(--red)}
+.pay{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-top:1px solid var(--line)}
+.pay:first-child{border-top:0}.pay .sub{color:var(--mute);font-size:.82rem}.pay b{color:var(--grn);white-space:nowrap}
+.empty{padding:22px 14px;color:var(--mute);text-align:center}
+.foot{color:var(--mute);font-size:.78rem;text-align:center;margin:18px 0 6px}
+#login{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:16px}
+#login[hidden]{display:none}
+#login form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(380px,100%);display:flex;flex-direction:column;gap:10px}
+#login h2{margin:0;text-transform:none;letter-spacing:0;font-size:1.3rem;color:var(--ink)}
+#login p{margin:0;color:var(--mute);font-size:.9rem}
+#login input{font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#login button{font-size:1rem;padding:12px;border:0;border-radius:10px;background:var(--pri);color:var(--priTx);font-weight:650;min-height:46px}
+#err{color:var(--red);min-height:1.2em}
+.load{padding:40px 10px;text-align:center;color:var(--mute)}
+header{flex-wrap:wrap}
+.tabs{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs[hidden]{display:none}
+.tabs button{flex:0 0 auto;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:6px 13px;font-size:.88rem;min-height:38px;white-space:nowrap;opacity:.9}
+.tabs button small{opacity:.85;margin-left:4px}
+.tabs button.on{background:var(--priTx);color:var(--pri);border-color:var(--priTx);font-weight:650;opacity:1}
+.acts,.rep{display:flex;flex-wrap:wrap;gap:8px}
+.acts{padding:10px 14px 12px;border-top:1px solid var(--line)}
+.rep{margin:0 0 10px}
+.acts button,.rep button{font:inherit;font-size:.92rem;padding:9px 13px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.rep button{flex:1 1 auto;background:var(--card)}
+.rep .lbl{flex-basis:100%;color:var(--mute);font-size:.82rem}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0));z-index:30;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;text-align:center;font-size:.92rem}
+.toast[hidden]{display:none}
+#printArea{display:none}
+@media print{html,body{background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{display:block;color:#000;background:#fff;padding:16px;font:14px/1.4 Arial,sans-serif}#printArea h1{font-size:18px;margin:0 0 4px}#printArea table{width:100%;border-collapse:collapse;margin-top:10px}#printArea th,#printArea td{border:1px solid #888;padding:6px 8px;text-align:left;color:#000;background:#fff}#printArea .r{text-align:right}}
+.inv .im{flex:1;min-width:0}
+.ck{display:flex;align-items:flex-start;padding:2px 2px 0 0}.ck input{width:22px;height:22px;margin:0}
+.sinfo{flex-basis:100%;font-weight:650;font-size:.92rem}
+.acts .sm{background:transparent;color:var(--pri)}
+</style>
+</head>
+<body>
+<header id="hd" hidden>
+  <h1>Outstanding payments<br><span class="st"><span class="dot"></span><span id="stTxt">Connecting…</span></span></h1>
+  <button id="out" type="button">Sign out</button>
+  <nav id="tabs" class="tabs" aria-label="Sheets" hidden></nav>
+</header>
+
+<div id="login" hidden>
+  <form id="lf">
+    <h2>Owner view</h2>
+    <p>Sign in to see the outstanding payments. This page is for viewing only.</p>
+    <input id="em" type="email" autocomplete="username" placeholder="Email" required>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
+    <button type="submit">Sign in</button>
+    <p id="err" role="alert"></p>
+  </form>
+</div>
+
+<main id="app" hidden>
+  <div id="kpi"><div class="load">Loading the latest figures…</div></div>
+
+  <h2>How old are the dues</h2>
+  <div class="card"><div id="bar" class="bar"></div><div id="bk" class="bk"></div></div>
+
+  <h2>Hospitals</h2>
+  <div class="filters">
+    <input id="q" class="full" type="search" placeholder="Search hospital or invoice" autocomplete="off" aria-label="Search hospital or invoice">
+    <select id="dist" aria-label="District"></select>
+    <select id="sort" aria-label="Sort by">
+      <option value="amt">Largest amount</option>
+      <option value="age">Oldest first</option>
+      <option value="name">Name A–Z</option>
+    </select>
+    <button id="clr" class="full" type="button">Clear filters</button>
+  </div>
+  <div class="sumline"><span id="cnt"></span><span id="tot"></span></div>
+  <div id="list"></div>
+
+  <h2>Payments received</h2>
+  <div id="pays" class="card" style="padding:0"></div>
+
+  <div id="toast" class="toast" hidden></div>
+  <p class="foot" id="foot">View only. Nothing on this page can change your data.</p>
+</main>
+
+<div id="printArea"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* OWNER VIEW: read only. It listens to the shared database and never writes to it. */
+const CFG={apiKey:'AIzaSyCp8xo3ZDyjFu_YKTlqGw1CQSycZFPjsXE',authDomain:'outstanding-tracker-5ce48.firebaseapp.com',databaseURL:'https://outstanding-tracker-5ce48-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'outstanding-tracker-5ce48',appId:'1:797267448375:web:524e1d1247a6e053cc65b2'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const isoDay=s=>{const[y,m,d]=String(s).split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)};
+const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const fmt=n=>new Date(n*864e5).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+const fmtS=n=>new Date(n*864e5).toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'});
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const sum=L=>L.reduce((t,r)=>t+(+r.amount||0),0);
+const B=[{l:'0–30 days',lo:0,hi:30,c:'#2e9e6b'},{l:'31–60 days',lo:31,hi:60,c:'#e0a82e'},{l:'61–90 days',lo:61,hi:90,c:'#e2702f'},{l:'Over 90 days',lo:91,hi:1e9,c:'#d1342b'}];
+const bi=age=>B.findIndex(b=>age>=b.lo&&age<=b.hi);
+const D={records:[],files:[],payments:[],settings:{}};
+const ui={q:'',dist:'',file:'',sort:'amt',bucket:-1,open:new Set(),off:new Set()};
+let HM={},LH=[],LF=[],today=0,loaded=false,online=true,updated=null,ref=null;
+
+function render(){
+  if(!loaded)return;
+  today=dayNum(new Date());
+  const limit=+D.settings.limit||60;
+  const all0=D.records.map(r=>Object.assign({},r,{age:Math.max(0,today-(r.date?isoDay(r.date):today))}));
+  if(ui.file&&!D.files.some(f=>f.id===ui.file))ui.file='';
+  const all=ui.file?all0.filter(r=>r.fileId===ui.file):all0;
+  drawTabs(all0);
+  const od=all.filter(r=>r.age>limit);
+  const mon=new Date().toISOString().slice(0,7),got=D.payments.filter(p=>String(p.date||'').startsWith(mon));
+  const hosp=new Set(all.map(r=>r.customer)).size;
+  $('#kpi').innerHTML='<div class="card big"><div class="l">Total outstanding</div><div class="v">'+money(sum(all))+'</div></div>'+
+    '<div class="grid"><div class="card k"><div class="l">Open invoices</div><div class="v">'+all.length+'</div><div class="s">'+pl(hosp,'hospital')+'</div></div>'+
+    '<div class="card k bad"><div class="l">Over '+limit+' days</div><div class="v">'+money(sum(od))+'</div><div class="s">'+pl(od.length,'invoice')+'</div></div>'+
+    '<div class="card k good" style="grid-column:1/-1"><div class="l">Received this month</div><div class="v">'+money(sum(got))+'</div><div class="s">'+pl(got.length,'payment')+'</div></div></div>';
+  const tot=sum(all)||1,bs=B.map((b,i)=>{const L=all.filter(r=>bi(r.age)===i);return{L,a:sum(L)}});
+  $('#bar').innerHTML=bs.map((x,i)=>'<i style="width:'+(x.a/tot*100)+'%;background:'+B[i].c+'"></i>').join('');
+  $('#bk').innerHTML=bs.map((x,i)=>'<button type="button" data-b="'+i+'" class="'+(ui.bucket===i?'on':'')+'"><div class="t"><b style="background:'+B[i].c+'"></b>'+B[i].l+'</div><div class="a">'+money(x.a)+'</div><div class="c">'+pl(x.L.length,'invoice')+'</div></button>').join('');
+  // filter options
+  const dists=[...new Set(all.map(r=>(r.region||'').trim()).filter(x=>x&&x!=='Manual'))].sort();
+  fill('#dist',[['','All districts']].concat(dists.map(d=>[d,d])),ui.dist);
+  // apply filters
+  const q=ui.q.trim().toLowerCase();
+  let F=all.filter(r=>(!ui.dist||(r.region||'').trim()===ui.dist)&&(!ui.file||r.fileId===ui.file)&&(ui.bucket<0||bi(r.age)===ui.bucket)&&(!q||String(r.customer).toLowerCase().includes(q)||String(r.invoice).toLowerCase().includes(q)));
+  const G={};F.forEach(r=>{(G[r.customer]=G[r.customer]||[]).push(r)});
+  let H=Object.keys(G).map(n=>{const L=G[n].sort((a,b)=>b.age-a.age);return{n,L,a:sum(L),old:L[0].age,reg:(L[0].region||'').trim()}});
+  H.sort(ui.sort==='name'?(a,b)=>a.n.localeCompare(b.n):ui.sort==='age'?(a,b)=>b.old-a.old:(a,b)=>b.a-a.a);
+  HM={};H.forEach(h=>{HM[h.n]=h});LH=H;LF=F;
+  $('#cnt').textContent=H.length+' hospital'+(H.length===1?'':'s')+' · '+F.length+' invoice'+(F.length===1?'':'s');
+  $('#tot').textContent=money(sum(F));
+  const fname=id=>(D.files.find(f=>f.id===id)||{}).name||'';
+  $('#list').innerHTML=H.length?H.map(h=>'<details data-n="'+esc(h.n)+'"'+(ui.open.has(h.n)?' open':'')+'><summary><div class="n"><b>'+esc(h.n)+'</b><span>'+(h.reg&&h.reg!=='Manual'?esc(h.reg)+' · ':'')+pl(h.L.length,'invoice')+' · oldest '+h.old+' days</span></div><div class="r"><b>'+money(h.a)+'</b>'+(h.old>limit?'<span class="tag">Over '+limit+' days</span>':'')+'</div></summary>'+
+    h.L.map(r=>{const pr=r.promise?isoDay(r.promise):null;
+      const meta=(r.called?'<span class="ok">Called ✓</span>':'<span class="sub">Not called yet</span>')+(pr!=null?' · <span class="'+(pr<today?'warn':'')+'">Promised '+fmtS(pr)+'</span>':'');
+      return '<div class="inv"><label class="ck"><input type="checkbox" class="rk" data-id="'+esc(r.id)+'" data-h="'+esc(h.n)+'"'+(ui.off.has(r.id)?'':' checked')+' aria-label="Include this invoice"></label><div class="im"><b>'+esc(r.invoice)+'</b><div class="sub">'+(r.date?fmt(isoDay(r.date)):'')+' · '+esc(fname(r.fileId))+'</div><div class="m">'+meta+'</div>'+(r.notes?'<div class="sub">'+esc(r.notes)+'</div>':'')+'</div><div class="r"><div class="amt">'+money(r.amount)+'</div>'+(r.orig&&r.orig!==r.amount?'<div class="sub">of '+money(r.orig)+'</div>':'')+'<span class="age a'+bi(r.age)+'">'+r.age+' days</span></div></div>'}).join('')+acts(h)+'</details>').join(''):'<div class="card empty">No outstanding invoices match.</div>';
+  // payments
+  const P=D.payments.filter(p=>(!ui.file||p.fileId===ui.file)&&(!q||String(p.customer).toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))).slice(0,10);
+  $('#pays').innerHTML=P.length?P.map(p=>'<div class="pay"><div><b style="color:var(--ink);white-space:normal">'+esc(p.customer)+'</b><div class="sub">'+esc(p.invoice)+' · '+(p.date?fmt(isoDay(p.date)):'')+(p.note?' · '+esc(p.note):'')+'</div></div><b>'+money(p.amount)+'</b></div>').join(''):'<div class="empty">No payments recorded yet.</div>';
+  $('#foot').textContent='View only. Nothing on this page can change your data.'+(updated?' Updated '+updated.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'.':'');
+}
+function fill(sel,opts,val){const s=$(sel),h=opts.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}s.value=opts.some(o=>o[0]===val)?val:''}
+function paint(){const hd=$('#hd');hd.classList.toggle('off',!online);$('#stTxt').textContent=online?(updated?'Live · updated '+updated.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'Live'):'Offline · showing the last figures'}
+
+$('#q').addEventListener('input',e=>{ui.q=e.target.value;render()});
+$('#dist').addEventListener('change',e=>{ui.dist=e.target.value;render()});
+$('#sort').addEventListener('change',e=>{ui.sort=e.target.value;render()});
+$('#clr').addEventListener('click',()=>{ui.q='';ui.dist='';ui.sort='amt';ui.bucket=-1;$('#q').value='';$('#sort').value='amt';render()});
+$('#bk').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=+b.dataset.b;ui.bucket=ui.bucket===i?-1:i;render()});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.n!=null){if(d.open)ui.open.add(d.dataset.n);else ui.open.delete(d.dataset.n)}},true);
+
+/* ---------- sheet tabs ---------- */
+const short=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+' L':money(n);
+function drawTabs(all0){
+  const t=$('#tabs');t.hidden=D.files.length<2;if(t.hidden)return;
+  t.innerHTML='<button type="button" data-f="" class="'+(ui.file?'':'on')+'">All<small>'+short(sum(all0))+'</small></button>'+D.files.map(f=>'<button type="button" data-f="'+esc(f.id)+'" class="'+(ui.file===f.id?'on':'')+'">'+esc(f.name)+'<small>'+short(sum(all0.filter(r=>r.fileId===f.id)))+'</small></button>').join('');
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;ui.file=b.dataset.f;ui.bucket=-1;ui.dist='';try{localStorage.setItem('ownerTab',ui.file)}catch(x){}render();scrollTo(0,0)});
+try{ui.file=localStorage.getItem('ownerTab')||''}catch(x){}
+/* ---------- print, WhatsApp, email ---------- */
+const enc=t=>encodeURIComponent(t).replace(/%20/g,'+');
+const tabName=()=>ui.file?((D.files.find(f=>f.id===ui.file)||{}).name||''):'All sheets';
+const limitDays=()=>+D.settings.limit||60;
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},3500)}
+function copyText(t){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function fit(mk,limit,n){let t;do{t=mk(n);n--}while(enc(t).length>limit&&n>0);return t}
+function hospMsg(h,n){
+  const L=h.L.slice(0,n),lines=L.map((r,i)=>(i+1)+'. '+r.invoice+' | '+(r.date?fmt(isoDay(r.date)):'')+' | '+money(r.amount)+' | '+r.age+' days').join('\n')+(h.L.length>n?'\n...and '+(h.L.length-n)+' more invoices':'');
+  return 'Dear '+h.n+',\n\nThis is a friendly reminder that these invoices are still outstanding:\n\n'+lines+'\n\nTotal outstanding: '+money(h.a)+'\n\nKindly arrange the payment at the earliest. If you have already paid, please share the payment details so we can update our records.\n\nThank you.'
+}
+const selOf=h=>h.L.filter(r=>!ui.off.has(r.id));
+const selH=h=>{const L=selOf(h);return{n:h.n,L,a:sum(L),old:L.length?L[0].age:0}};
+const selTxt=h=>{const L=selOf(h);return L.length+' of '+h.L.length+' invoices selected · '+money(sum(L))};
+function updSel(h){const e=[...document.querySelectorAll('.sinfo')].find(x=>x.dataset.i===h.n);if(e)e.textContent=selTxt(h)}
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('.rk');if(!c)return;if(c.checked)ui.off.delete(c.dataset.id);else ui.off.add(c.dataset.id);const h=HM[c.dataset.h];if(h)updSel(h)});
+function acts(h){const n=esc(h.n),B=(a,t,c)=>'<button type="button"'+(c?' class="'+c+'"':'')+' data-a="'+a+'" data-h="'+n+'">'+t+'</button>';return '<div class="acts"><div class="sinfo" data-i="'+n+'">'+selTxt(h)+'</div>'+B('pdf','PDF / Print')+B('wa','WhatsApp')+B('mail','Email')+B('copy','Copy table')+B('all','Select all','sm')+B('none','Select none','sm')+'</div>'}
+function tableHtml(h){
+  const B='border:1px solid #999;color:#000;background:#fff;padding:6px 10px;',th='style="'+B+'background:#eee;text-align:left"',thr='style="'+B+'background:#eee;text-align:right"',td='style="'+B+'"',tdr='style="'+B+'text-align:right"';
+  return '<div style="font-family:Arial,sans-serif;font-size:14px;color:#000"><p>Dear '+esc(h.n)+',</p><p>This is a friendly reminder that the following invoices are still outstanding:</p><table style="border-collapse:collapse"><thead><tr><th '+th+'>No.</th><th '+th+'>Invoice</th><th '+th+'>Invoice date</th><th '+thr+'>Age (days)</th><th '+thr+'>Amount</th></tr></thead><tbody>'+
+    h.L.map((r,i)=>'<tr><td '+td+'>'+(i+1)+'</td><td '+td+'>'+esc(r.invoice)+'</td><td '+td+'>'+(r.date?fmt(isoDay(r.date)):'')+'</td><td '+tdr+'>'+r.age+'</td><td '+tdr+'>'+money(r.amount)+'</td></tr>').join('')+
+    '<tr><td '+td+' colspan="4"><b>Total outstanding</b></td><td '+tdr+'><b>'+money(h.a)+'</b></td></tr></tbody></table><p>Kindly arrange the payment at the earliest. If you have already paid, please share the payment details so we can update our records.</p><p>Thank you.</p></div>';
+}
+function copyHtml(html){
+  try{const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none;color:#000;background:#fff;color-scheme:light';d.innerHTML=html;document.body.appendChild(d);const r=document.createRange();r.selectNodeContents(d);const g=getSelection();g.removeAllRanges();g.addRange(r);const ok=document.execCommand('copy');g.removeAllRanges();d.remove();if(ok)return true}catch(e){}
+  try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'})})]);return true}}catch(e){}
+  return false;
+}
+function printHtml(html){$('#printArea').innerHTML=html;window.print()}
+function openWa(text,phone){let n=String(phone||'').replace(/\D/g,'');if(n.length===10)n='91'+n;window.open('https://api.whatsapp.com/send?'+(n?'phone='+n+'&':'')+'text='+encodeURIComponent(text),'_blank')}
+function openMail(to,su,body){window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to||'')+'&su='+encodeURIComponent(su)+'&body='+body,'_blank')}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.dataset.a){
+    const h0=HM[b.dataset.h];if(!h0)return;
+    if(b.dataset.a==='all'||b.dataset.a==='none'){b.closest('details').querySelectorAll('.rk').forEach(c=>{c.checked=b.dataset.a==='all';if(c.checked)ui.off.delete(c.dataset.id);else ui.off.add(c.dataset.id)});updSel(h0);return}
+    const h=selH(h0);
+    if(!h.L.length){toast('Tick at least one invoice first.');return}
+    if(b.dataset.a==='copy'){toast(copyHtml(tableHtml(h))?'Table copied. Paste it into an email or a document.':'Could not copy on this device.');return}
+    const phone=(h0.L.find(r=>r.phone)||{}).phone,email=(h0.L.find(r=>r.email)||{}).email;
+    if(b.dataset.a==='wa')openWa(fit(n=>hospMsg(h,n),3500,h.L.length),phone);
+    else if(b.dataset.a==='mail')openMail(email,'Payment reminder: outstanding '+money(h.a),enc(fit(n=>hospMsg(h,n),6000,h.L.length)));
+    else printHtml('<h1>Statement of outstanding invoices</h1><p><b>'+esc(h.n)+'</b><br>Date: '+fmt(today)+'</p><table><thead><tr><th>No.</th><th>Invoice</th><th>Invoice date</th><th class="r">Age (days)</th><th class="r">Amount</th></tr></thead><tbody>'+h.L.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.invoice)+'</td><td>'+(r.date?fmt(isoDay(r.date)):'')+'</td><td class="r">'+r.age+'</td><td class="r">'+money(r.amount)+'</td></tr>').join('')+'</tbody><tfoot><tr><td colspan="4"><b>Total outstanding</b></td><td class="r"><b>'+money(h.a)+'</b></td></tr></tfoot></table><p>Please arrange payment at the earliest. If already paid, kindly share the payment details.</p>');
+    return;
+  }
+});
+function start(){
+  firebase.initializeApp(CFG);
+  const auth=firebase.auth(),db=firebase.database();
+  db.ref('.info/connected').on('value',s=>{online=!!s.val();paint()});
+  auth.onAuthStateChanged(u=>{
+    $('#login').hidden=!!u;$('#hd').hidden=!u;$('#app').hidden=!u;
+    if(ref){ref.off();ref=null}
+    if(!u){loaded=false;return}
+    ref=db.ref('outstanding');
+    ref.on('value',s=>{
+      const v=s.val()||{},arr=o=>Object.keys(o||{}).map(k=>o[k]);
+      D.records=arr(v.records);D.files=arr(v.files).sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));D.payments=arr(v.payments);D.settings=v.settings||{};
+      loaded=true;updated=new Date();paint();render();
+    },err=>{$('#stTxt').textContent='No access: '+err.message});
+  });
+  $('#lf').addEventListener('submit',e=>{e.preventDefault();$('#err').textContent='';auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value).catch(()=>{$('#err').textContent='Sign-in failed. Check the email and password.'})});
+  $('#out').addEventListener('click',()=>auth.signOut());
+}
+if(window.firebase)start();else{$('#login').hidden=false;$('#err').textContent='Could not load. Check your internet connection and reload.'}
+</script>
+</body>
+</html>
